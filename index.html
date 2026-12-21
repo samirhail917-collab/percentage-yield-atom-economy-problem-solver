@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Percentage Yield and Atom Economy Problem Solver</title>
+<style>body{font-family:system-ui,Arial,sans-serif;margin:0;background:#fdf0ec;color:#3d1d16;line-height:1.55}main{max-width:860px;margin:auto;padding:28px 18px 48px}.card{background:#fff;border:1px solid #f2cfc4;border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 4px 18px #0001}h1{font-size:2.05rem;line-height:1.1}.formula{font-size:1.12rem;font-weight:700;background:#fbdcd2;padding:14px;border-radius:12px}label{display:block;font-weight:650;margin:14px 0 5px}input,select{width:100%;box-sizing:border-box;padding:11px;border:1px solid #d99f8d;border-radius:9px;font-size:1rem}button{background:#b8431f;color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:1rem;font-weight:700;cursor:pointer;margin-top:18px}#out{white-space:pre-wrap;background:#fff8f5;border-left:5px solid #b8431f;padding:16px;border-radius:10px;margin-top:18px;min-height:80px}details{margin:10px 0}footer{font-size:.92rem;color:#6e4a3f}</style></head>
+<body><main><h1>Percentage Yield and Atom Economy Problem Solver</h1>
+<p>Percentage yield compares what you actually made with the theoretical maximum. Atom economy compares the mass of the desired product with the total mass of all products.</p>
+<div class="card"><p class="formula">% yield = actual ÷ theoretical × 100 &nbsp;|&nbsp; atom economy = desired Mr ÷ total product Mr × 100</p>
+<label for="mode">What do you want to find?</label><select id="mode"><option value="yield">Percentage yield</option><option value="actual">Actual yield from percentage yield</option><option value="economy">Atom economy</option></select>
+<label for="actual">Actual yield (g)</label><input id="actual" type="number" step="any" value="8.4">
+<label for="theoretical">Theoretical yield (g)</label><input id="theoretical" type="number" step="any" value="12">
+<label for="percent">Percentage yield (%)</label><input id="percent" type="number" step="any" value="70">
+<label for="desiredMr">Mr of desired product</label><input id="desiredMr" type="number" step="any" value="44">
+<label for="totalMr">Total Mr of all products</label><input id="totalMr" type="number" step="any" value="80">
+<button onclick="solve()">Solve with worked steps</button><div id="out" aria-live="polite">Choose a mode, then solve.</div></div>
+<div class="card"><h2>Yield versus atom economy</h2><p>A reaction can have a high yield but poor atom economy if much of the reactant mass ends up in unwanted by-products. Industry wants both to be high.</p>
+<h2>Common mistakes</h2><ul><li>Dividing theoretical by actual instead of actual by theoretical.</li><li>Accepting a yield over 100%: the product is probably impure or wet.</li><li>Using reactant masses instead of product Mr values for atom economy.</li></ul>
+<h2>Practice</h2>
+<details><summary>1. Actual 9 g, theoretical 15 g. Percentage yield?</summary><p>9 ÷ 15 × 100 = 60%.</p></details>
+<details><summary>2. Desired Mr 60, total product Mr 100. Atom economy?</summary><p>60 ÷ 100 × 100 = 60%.</p></details>
+<details><summary>3. Theoretical yield 20 g at 75% yield. Actual yield?</summary><p>20 × 75 ÷ 100 = 15 g.</p></details></div>
+<footer><p>Original single-file study tool by samirhail917-collab, released under the MIT licence. Design feedback is credited in the README; please report unclear steps or errors through this repository's Issues page.</p></footer></main>
+<script>const $=id=>document.getElementById(id);const fmt=x=>Number(x.toFixed(4)).toString();
+function solve(){const mode=$('mode').value,a=parseFloat($('actual').value),t=parseFloat($('theoretical').value),p=parseFloat($('percent').value),d=parseFloat($('desiredMr').value),tot=parseFloat($('totalMr').value);let lines=[];
+if(mode==='yield'){if(!(a>=0&&t>0))return show('Enter an actual yield and a positive theoretical yield.');const ans=a/t*100;
+ lines=[`Step 1: % yield = actual ÷ theoretical × 100`,`Step 2: % yield = ${fmt(a)} ÷ ${fmt(t)} × 100`,`Answer: ${fmt(ans)}%.`,ans>100?'Warning: over 100% suggests the product is impure, wet, or a mass was recorded wrongly.':`Check: ${fmt(ans)}% of ${fmt(t)} g = ${fmt(ans/100*t)} g, back to the actual yield.`];}
+else if(mode==='actual'){if(!(t>0&&p>=0))return show('Enter a positive theoretical yield and a percentage.');const ans=t*p/100;
+ lines=[`Step 1: actual = theoretical × % yield ÷ 100`,`Step 2: actual = ${fmt(t)} × ${fmt(p)} ÷ 100`,`Answer: ${fmt(ans)} g.`,`Check: ${fmt(ans)} ÷ ${fmt(t)} × 100 = ${fmt(ans/t*100)}%.`];}
+else{if(!(d>0&&tot>0))return show('Enter positive Mr values.');const ans=d/tot*100;
+ lines=[`Step 1: atom economy = desired Mr ÷ total product Mr × 100`,`Step 2: atom economy = ${fmt(d)} ÷ ${fmt(tot)} × 100`,`Answer: ${fmt(ans)}%.`,`Waste check: ${fmt(100-ans)}% of product mass is unwanted by-product.`];}
+show(lines.join('\n'));}
+function show(s){$('out').textContent=s;}
+</script></body></html>
